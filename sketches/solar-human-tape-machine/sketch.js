@@ -68,6 +68,8 @@ function setup() {
 
   fft = new p5.FFT(0.8, 256);
   fft.setInput(sound);
+
+  document.getElementById('tape-status').textContent = 'Click to start';
 }
 
 function draw() {
@@ -130,6 +132,7 @@ function draw() {
 
 function mousePressed() {
   // First click starts main track; subsequent clicks layer the second sound
+  document.getElementById('tape-status').style.display = 'none';
   if (!sound.isPlaying()) {
     sound.play();
   } else {
