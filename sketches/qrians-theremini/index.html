@@ -1,0 +1,193 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>QRIAN’s Theremini</title>
+
+  <style>
+    :root { color-scheme: dark; }
+    * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    padding: 16px;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #0a0d12;
+    color: #bcc6cc;
+    font: 15px/1.6 system-ui, sans-serif;
+  }
+
+  main {
+    width: 100%;
+    max-width: 640px;
+    margin: 0 auto;
+  }
+
+    h1 {
+      font-size: 24px;
+      font-weight: 400;
+      color: #bce4e6;
+      margin: 0 0 12px;
+    }
+
+    p { margin: 8px 0; }
+
+    .instruction {
+      font-size: 13px;
+      font-style: italic;
+      opacity: 0.7;
+      margin: 4px 0;
+    }
+
+    .gesture {
+      display: block;
+      width: 100%;
+      font-size: 14px;
+      text-align: center;
+      margin: 0 0 12px;
+    }
+
+    #instrument {
+      position: relative;
+      width: fit-content;
+      max-width: 100%;
+      margin: 16px auto;
+    }
+
+    canvas {
+      display: block;
+      max-width: 100%;
+      height: auto !important;
+    }
+
+    #play-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      text-align: center;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      padding: 0;
+      padding-top: 60px;
+      border: none;
+      border-radius: 0;
+      background: rgba(10, 13, 18, 0.45);
+      color: #bce4e6;
+      font: inherit;
+      font-size: 14px;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    #play-overlay:hover {
+      background: rgba(10, 13, 18, 0.25);
+    }
+
+    #play-overlay[hidden] {
+      display: none;
+    }
+
+    #status {
+      font-size: 12px;
+      opacity: 0.65;
+    }
+
+    #status:empty {
+      display: none;
+    }
+
+    #gesture-guide {
+      visibility: hidden;
+    }
+
+    #gesture-guide.active {
+      visibility: visible;
+    }
+  </style>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/p5@1.11.11/lib/p5.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/p5@1.11.11/lib/addons/p5.sound.min.js"></script>
+  <script defer src="https://unpkg.com/ml5@1.2.1/dist/ml5.min.js"></script>
+  <script defer src="sketch.js"></script>
+</head>
+
+<body>
+  <main>
+
+    <p class="gesture" id="gesture-guide">
+      Right pinch: Pitch · Left pinch: Amplitude
+    </p>
+
+    <div id="instrument">
+      <button id="play-overlay" type="button" hidden>
+      <span class="instruction">
+        Camera access and audio activation required.
+      </span>
+      <p>
+      <span>Click to play.</span>
+      </p>
+      </button>
+    </div>
+
+    <p id="status" role="status"></p>
+  </main>
+
+  <script>
+    const target = document.getElementById('instrument');
+    const overlay = document.getElementById('play-overlay');
+    const status = document.getElementById('status');
+
+    const observer = new MutationObserver(() => {
+      const canvas = document.querySelector('canvas.p5Canvas');
+
+      if (canvas) {
+        if (!target.contains(canvas)) {
+          target.appendChild(canvas);
+        }
+
+        overlay.hidden = false;
+        observer.disconnect();
+      }
+    });
+
+    observer.observe(document.body, {
+      childList: true,
+      subtree: true
+    });
+
+    overlay.addEventListener('click', async () => {
+      try {
+        if (typeof userStartAudio !== 'function') {
+          throw new Error('Libraries are still loading. Try again shortly.');
+        }
+
+        await userStartAudio();
+
+        overlay.hidden = true;
+        status.textContent = '';
+
+        document.getElementById('gesture-guide')
+          .classList.add('active');
+
+      } catch (error) {
+        status.textContent =
+          error.message || 'Unable to enable sound.';
+      }
+    });
+
+    if (!window.isSecureContext) {
+      status.textContent =
+        'Camera access requires HTTPS or localhost.';
+    }
+  </script>
+</body>
+</html>

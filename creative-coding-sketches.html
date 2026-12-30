@@ -3,105 +3,519 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-
-  <title>Creative Coding Sketches — QRIAN</title>
-
+  <title>QRIAN · Creative Coding Sketches</title>
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/project.css">
+  <style>
+    /* Sketch gallery — page-specific styles only. */
+    .sketch-gallery { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:34px 16px; }
+    .sketch-card { display:block; min-width:0; text-decoration:none; color:var(--text-strong); }
+    .sketch-preview { display:grid; place-items:center; position:relative; aspect-ratio:16/9; overflow:hidden; background:var(--panel); border:1px solid rgba(188,228,230,.14); transition:border-color .2s; }
+    .sketch-preview img { display:block; width:100%; height:100%; object-fit:cover; transition:transform .3s,opacity .3s; }
+    .sketch-card:hover .sketch-preview, .sketch-card:focus-visible .sketch-preview { border-color:var(--accent); }
+    .sketch-card:hover img { transform:scale(1.035); }
+    .sketch-card:focus-visible, .sketch-close:focus-visible { outline:1px solid var(--accent); outline-offset:5px; }
+    .sketch-preview-text { position:absolute; inset:0; display:grid; place-content:center; padding:12px; text-align:center; font:11px/1.65 'Space Mono',monospace; color:var(--muted-2); }
+    .sketch-preview img { position:relative; }
+    .sketch-card h2 { margin:10px 0 0; font:400 13px/1.5 'Space Mono',monospace; }
+    .sketch-card:hover h2 { color:var(--accent); }
+    .sketch-gallery-ready .sketch-archive { display:none; }
+    .sketch-entry .project-section-title { margin-bottom:12px; }
+    .sketch-entry .project-tech-line { margin:6px 0 18px; }
+    .sketch-entry .project-video-frame { margin:24px 0 0; max-width:none; }
+    .sketch-entry .sketch-links { margin-top:16px; }
+    .sketch-links { display:flex; flex-wrap:wrap; align-items:baseline; gap:10px 18px; }
+    .sketch-links .sketch-note { font-style:italic; color:var(--muted); font-size:12px; }
+    .sketch-dialog { width:min(720px,calc(100% - 32px)); max-height:calc(100% - 40px); max-height:calc(100dvh - 40px); margin:auto; padding:0; border:1px solid rgba(188,228,230,.25); color:var(--text); background:var(--bg); overflow:auto; overscroll-behavior:contain; }
+    .sketch-dialog::backdrop { background:rgba(5,8,12,.82); backdrop-filter:blur(5px); }
+    .sketch-dialog-bar { position:sticky; top:0; z-index:2; display:flex; justify-content:flex-end; padding:12px 22px 6px; background:var(--bg); }
+    .sketch-close { border:0; padding:5px 2px; color:var(--accent); background:none; font:13px 'Space Mono',monospace; cursor:pointer; }
+    .sketch-dialog .sketch-entry { width:auto; margin:0; padding:4px 30px 30px; }
+    .sketch-dialog .project-section-title { font-size:22px; }
+    .sketch-dialog .project-medium { font-size:13px; }
+    .sketch-dialog .project-copy { font-size:14px; line-height:1.65; }
+    .sketch-dialog .project-copy + .project-copy { margin-top:12px; }
+    .sketch-dialog .project-video-frame { margin:18px 0; }
+    .sketch-dialog .sketch-video-fallback { font:11px/1.5 'Space Mono',monospace; margin:0; }
+    .sketch-archive .project-video-frame { display:none; }
+    body.sketch-modal-open { overflow:hidden; }
+    @media(max-width:1050px) { .sketch-gallery { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+    @media(max-width:520px) { .sketch-gallery { grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px 12px; } .sketch-card h2 { font-size:11px; } .sketch-dialog .sketch-entry { padding:4px 18px 24px; } .sketch-dialog-bar { padding-right:18px; } }
+    @media(max-width:340px) { .sketch-gallery { grid-template-columns:1fr; } }
+    @media(prefers-reduced-motion:reduce) { .sketch-preview,.sketch-preview img { transition:none; } }
+    
+    .theremini-live {
+      width: 100%;
+      margin: 20px auto 0;
+    }
+    .theremini-live iframe {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 720 / 580;
+      border: 0;
+      background: transparent;
+    }
+
+    .sketch-dialog:has(#pay-to-spin) {
+      width: min(1100px, calc(100% - 32px));
+    }
+    .pay-to-spin-live {
+      width: 100%;
+      margin: 20px auto 0;
+    }
+    .pay-to-spin-live iframe {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 9;
+      border: 0;
+      background: transparent;
+    }
+
+    .dont-ring-live {
+      width: 100%;
+      max-width: 380px;
+      margin: 20px auto 0;
+    }
+    .dont-ring-live iframe {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 300 / 656;
+      border: 0;
+      background: #080808;
+    }
+
+    .sketch-dialog .project-gallery.two {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      max-width: 480px;
+      gap: 12px;
+      padding: 0;
+      margin: 24px auto;
+    }
+
+    .sketch-dialog .project-gallery.two img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: contain;
+      background: transparent;
+    }
+    .sketch-dialog:has(#sonic-sketchbook) {
+      width: min(1200px, calc(100% - 32px));
+    }
+
+    .sonic-sketchbook-live {
+      width: 100%;
+      margin: 20px auto 0;
+    }
+
+    .sonic-sketchbook-live iframe {
+      display: block;
+      width: 100%;
+      height: 600px;
+      border: 0;
+      background: #000;
+    }
+
+    @media (max-width: 600px) {
+      .sonic-sketchbook-live iframe {
+        height: 400px;
+      }
+    }
+
+    #pay-to-spin .project-gallery.two {
+      max-width: 440px;
+      gap: 20px;
+    }
+
+    #pay-to-spin .project-gallery.two img {
+      width: 100%;
+      height: auto;
+      aspect-ratio: auto;
+      background: transparent;
+    }
+    .sketch-dialog:has(#am-i-the-sun-or-the-earth) {
+      width: min(800px, calc(100% - 32px));
+    }
+
+    .sketch-dialog:has(#solar-human-tape) {
+      width: min(1100px, calc(100% - 32px));
+    }
+
+    .orbit-live,
+    .solar-tape-live {
+      width: 100%;
+      margin: 20px auto 0;
+    }
+
+    #am-i-the-sun-or-the-earth iframe[data-src^="sketches/"],
+    #solar-human-tape iframe[data-src^="sketches/"] {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 9;
+      border: 0;
+      background: #000;
+    }
+    
+  </style>
 </head>
-
 <body class="project-page" data-hide-hint="true">
-
   <main class="project-main">
+
+    <!-- HERO: uncomment after choosing the cover image.
+    <section class="project-hero">
+      <img src="assets/images/creative-coding-sketches/hero.webp" alt="">
+    </section>
+    -->
 
     <!-- INTRO -->
     <section class="project-intro">
-
-      <div class="project-eyebrow">
-        Ongoing Practice
-      </div>
-
-      <h1 class="project-title">
-        Creative Coding Sketches
-      </h1>
-
-      <div class="project-medium">
-        Audio-Visual, Interactive & Data Experiments
-      </div>
-
-      <p class="project-concept">
-        An ongoing collection of small computational experiments exploring
-        real-time interaction, generative systems, sound, image, and data.
-      </p>
-
+      <h1 class="project-title">Creative Coding Sketches</h1>
+      <div class="project-medium">Audio-Visual, Interactive & Poetic Experiments · 2025-Present</div>
+      <div class="project-meta-line">computational aesthetics · sensory exploration</div>
+      <div class="project-tech-line">javascript/python · archived coding sketches</div>
     </section>
 
 
-    <!-- CONTEXT -->
-    <section class="project-section">
+    <!-- GALLERY: thumbnails -->
+    <section class="project-section sketch-gallery" aria-label="Creative coding sketches">
+      <a class="sketch-card" href="#theremini">
+        <div class="sketch-preview"><span class="sketch-preview-text"><span class="sketch-preview-text">INTERACTIVE INSTRUMENT</span></span>
+          <img src="https://i.ytimg.com/vi/pmluGG2Vy6k/mqdefault.jpg" alt="" loading="lazy" onerror="this.hidden=true;this.style.display='none'"></div>
+        <h2>QRIAN’s Theremini</h2>
+      </a>
+      <a class="sketch-card" href="#dont-ring">
+      <div class="sketch-preview">
+        <img
+          src="assets/images/creative-coding-sketches/dont-ring-as-i-can-see-you/dont-ring-thumbnail.webp"
+          alt=""
+          loading="lazy">
+      </div>
+      <h2>Don't Ring, As I Can See You</h2>
+      </a>
+      <a class="sketch-card" href="#sonic-sketchbook">
+        <div class="sketch-preview"><span class="sketch-preview-text">VIDEO DOCUMENTATION</span>
+          <img src="https://i.ytimg.com/vi/T9KWivakUaI/mqdefault.jpg" alt="" loading="lazy" onerror="this.hidden=true;this.style.display='none'"></div>
+        <h2>Sonic Sketchbook</h2>
+      </a>
+      <a class="sketch-card" href="#pay-to-spin">
+        <div class="sketch-preview"><span class="sketch-preview-text">VIDEO DOCUMENTATION</span>
+          <img src="https://i.ytimg.com/vi/icBXuiSJ9kg/mqdefault.jpg" alt="" loading="lazy" onerror="this.hidden=true;this.style.display='none'"></div>
+        <h2>Pay To Spin: Circuit STOP</h2>
+      </a>
+      <a class="sketch-card" href="#am-i-the-sun-or-the-earth">
+        <div class="sketch-preview"><span class="sketch-preview-text">VIDEO DOCUMENTATION</span>
+          <img src="https://i.ytimg.com/vi/S1ZNy8fBMvw/mqdefault.jpg" alt="" loading="lazy" onerror="this.hidden=true;this.style.display='none'"></div>
+        <h2>Am I The Sun Or The Earth?</h2>
+      </a>
+      <a class="sketch-card" href="#solar-human-tape">
+        <div class="sketch-preview"><span class="sketch-preview-text">VIDEO DOCUMENTATION</span>
+          <img src="https://i.ytimg.com/vi/sc4cLbqwaWY/mqdefault.jpg" alt="" loading="lazy" onerror="this.hidden=true;this.style.display='none'"></div>
+        <h2>Solar Human Tape</h2>
+      </a>
+    </section>
 
-      <h2 class="project-section-title">
-        Sketches
-      </h2>
+
+    <div class="sketch-archive">
+    <!-- 06: THEREMINI -->
+    <section class="project-section sketch-entry" id="theremini">
+      <h2 class="project-section-title">QRIAN’s Theremini</h2>
+      <div class="project-medium">Digital Instrument Sketch · 2026</div>
+      <div class="project-tech-line">p5.js · MediaPipe · p5.sound</div>
+
+      <div class="theremini-live">
+        <iframe
+          data-src="sketches/qrians-theremini/index.html"
+          title="QRIAN’s Theremini"
+          allow="camera; autoplay"
+          loading="lazy">
+        </iframe>
+      </div>
+      <div style="height: 20px;"></div>
+      <p class="project-copy">
+        A webcam-based reinterpretation of the Theremin and Moog Theremini,
+        developed from a two-hand pinch template.
+        Pinching with both hands activates a synthesised sound, with the right
+        hand controlling pitch and the left hand controlling amplitude.
+        The sketch explores bodily gesture as an accessible interface for
+        melodic expression.
+      </p>
+    </section>
+
+
+    <!-- 05: DON'T RING, AS I CAN SEE YOU -->
+    <section class="project-section sketch-entry" id="dont-ring">
+      <h2 class="project-section-title">Don't Ring, As I Can See You</h2>
+      <div class="project-medium">Concrete Poetry · 2026</div>
+      <div class="project-tech-line">p5.js · CSV · JSON · Markov chain</div>
+
+      <span class="sketch-note">
+        Pressing the bell (“DONTRING...”) generates a new text through the algorithm.
+      </span>
+
+      <div class="dont-ring-live">
+        <iframe
+          data-src="sketches/dont-ring-as-i-can-see-you/index.html"
+          title="Don't Ring, As I Can See You"
+          loading="lazy">
+        </iframe>
+      </div>
+      <div style="height: 20px;"></div>
 
       <p class="project-copy">
-        These sketches form a space for testing audiovisual relationships,
-        computational behaviours, and different forms of interaction outside
-        the structure of larger projects.
+        <em>Don’t Ring, as I Can See You</em> is a data-driven textified artwork
+        developed using my own self-surveillance data captured through a Ring
+        camera system. Using a CSV file of recorded events, including filename,
+        identity, and day, the machine processes and reinterprets everyday
+        domestic monitoring data as a generative story.
+      </p>
+      <div class="project-gallery two">
+      <figure>
+        <img
+          src="assets/images/creative-coding-sketches/dont-ring-as-i-can-see-you/ring-recordings.webp"
+          alt="Ring camera recordings"
+          loading="lazy">
+        <figcaption>Ring camera recordings</figcaption>
+      </figure>
+
+      <figure>
+        <img
+          src="assets/images/creative-coding-sketches/dont-ring-as-i-can-see-you/ring-csv-dataset.webp"
+          alt="Manually labelled CSV dataset"
+          loading="lazy">
+        <figcaption>Manually labelled CSV dataset</figcaption>
+      </figure>
+      </div>
+        <p class="project-copy">
+        The project explores surveillance, which can feel both safe and unsettling,
+        through its records and textification. The data it produces, and the process
+        of collecting it as a form of self-surveillance and awareness, construct
+        narratives of presence, routine, and domestic life. These narratives then
+        emerge through the machine’s algorithm, combined with human labelling and
+        the system’s generative recombination. By transforming structured camera
+        logs into semi-fictional text, the artwork reflects on how CCTV data does
+        not simply observe the world, but can also frame and shape accurate or
+        inaccurate interpretations of behaviour when it is translated into language,
+        forming a loop between human presence and machine vision.
+      </p>
+    </section>
+
+
+    <!-- 04: SONIC SKETCHBOOK -->
+    <section class="project-section sketch-entry" id="sonic-sketchbook">
+      <h2 class="project-section-title">Sonic Sketchbook</h2>
+      <div class="project-medium">Networked Audiovisual System · 2026</div>
+      <div class="project-tech-line">p5.js · p5.sound.js · Socket.IO · Node.js</div>
+
+            <div class="sonic-sketchbook-live">
+        <iframe
+          data-src="https://sonic-sketchbook.onrender.com/"
+          title="Sonic Sketchbook"
+          allow="autoplay"
+          loading="lazy">
+        </iframe>
+      </div>
+
+      <p class="sketch-links">
+        <a href="https://sonic-sketchbook.onrender.com/"
+          target="_blank" rel="noopener noreferrer">
+          Open in full window
+        </a>
+        <span class="sketch-note">
+          Sound may not be available on iPhones.
+        </span>
       </p>
 
+      <div style="height: 20px;">
+      </div>
+    
+      <p class="project-copy">
+      Built upon Rebecca Aston’s <em>Remote Painter</em>, this sketch extends
+      an existing networked drawing system by introducing real-time sound synthesis.
+      Brush position, size and RGB colour values influence
+      pitch, amplitude, timbre and reverb, allowing multiple users
+      to create a shared audiovisual environment.
+      The interaction was tested between the UK and South Korea.
+     </p>
+      
+      <div class="project-video-frame">
+        <iframe data-src="https://www.youtube.com/embed/T9KWivakUaI"
+          title="Sonic Sketchbook" width="640" height="360" loading="lazy"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen></iframe>
+      </div>
+      
+      <div style="height: 20px;"></div>
+
     </section>
 
 
-    <!--
-      SELECTED SKETCHES
+    <!-- 03: PAY TO SPIN -->
+    <section class="project-section sketch-entry" id="pay-to-spin">
+      <h2 class="project-section-title">Pay To Spin: Circuit STOP</h2>
+      <div class="project-medium">Interactive Poetry · 2025</div>
+      <div class="project-tech-line">python · py5canvas · pygame · field recordings</div>
+      <div class="pay-to-spin-live">
+      <iframe
+        data-src="sketches/pay-to-spin/index.html"
+        title="Pay To Spin: Circuit STOP"
+        allow="autoplay"
+        loading="lazy">
+      </iframe>
+    </div>
+    <div style="height: 20px;"></div>
+    <p class="project-copy">
+      The project treats student housing as a procedural system that repeatedly
+      extracts time, attention, and money. “Spin” becomes a metaphor for circular
+      labour: laundry cycles, cleaning rotas, and the ongoing sense of being
+      trapped in repetitive institutional maintenance. The piece extends my earlier
+      text-based work about a vacuum cleaner that never works properly,
+      <em>Henry (or yrneH)</em>, into a new domestic machine: the washer and dryer,
+      where payment is required for basic hygiene in order to live.
+    </p>
 
-      Add individual sketches here later.
+    <p class="project-copy">
+      The language used throughout the work is drawn directly from institutional
+      emails, payment interfaces, and maintenance notices, including the Circuit Go
+      laundry app. These phrases are stripped of their original context and
+      reassembled as generative material, transforming familiar administrative
+      language into a visible, mechanical structure.
+    </p>
+    </section>
 
-      Example:
 
-      <section class="project-section">
+    <!-- 02: GROUP WORK | AM I THE SUN OR THE EARTH -->
+    <section class="project-section sketch-entry" id="am-i-the-sun-or-the-earth">
+      <h2 class="project-section-title">Am I The Sun Or The Earth?</h2>
+      <div class="project-medium">Collaborative Audiovisual Sketch · 2025</div>
+      <div class="project-tech-line">p5.js · p5.sound.js · webcam · microphone</div>
 
-        <h2 class="project-section-title">
-          SKETCH TITLE
-        </h2>
+      <!-- <div class="am-i-the-sun-or-the-earth-live">
+        <iframe
+          data-src="sketches/am-i-the-sun-or-the-earth/index.html"
+          title="Am I The Sun Or The Earth?"
+          allow="camera; microphone; autoplay"
+          loading="lazy">
+        </iframe>
+      </div>
+      <div style="height: 20px;"></div>
+      <span class="sketch-note">
+        Allow camera and microphone access. Click to activate audio.
+      </span>
+      <div style="height: 20px;"></div> -->
 
         <p class="project-copy">
-          Short description of the experiment.
-        </p>
+        A collaborative mini-hackathon project exploring identity and influence
+        through orbital motion. Webcam brightness changes the direction and speed
+        of the Earth’s orbit, while microphone input affects the Sun’s pulsing
+        form. My contributions mainly included content planning, conceptual development,
+        microphone interaction, sine-wave harmony in the D Dorian scale,
+        colour harmonisation, and creating the illusion of depth in the orbital animation.
+      </p>
 
-      </section>
-
-      <section class="project-media-full">
-        <img
-          src="assets/images/creative-coding-sketches/sketch-01.webp"
-          alt="SKETCH TITLE"
-        >
-      </section>
-
-    -->
-
-
-    <!-- META -->
-    <section class="project-meta">
-
-      <div class="keywords">
-        #creative-coding #audio-visual #interaction #data #generative-systems
+      <div class="project-video-frame">
+        <iframe
+          data-src="https://www.youtube.com/embed/S1ZNy8fBMvw?start=14"
+          title="Am I The Sun Or The Earth? — Interaction Test"
+          width="640"
+          height="360"
+          loading="lazy"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen>
+        </iframe>
       </div>
-
-      <div>
-        Ongoing
-      </div>
-
     </section>
 
+
+    <!-- 01: SOLAR HUMAN TAPE -->
+    <section class="project-section sketch-entry" id="solar-human-tape">
+      <h2 class="project-section-title">Solar Human Tape</h2>
+      <div class="project-medium">Audiovisual Sketch · 2025</div>
+      <div class="project-tech-line">p5.js · p5.sound.js · FFT · amplitude analysis</div>
+
+      <div class="solar-human-tape-live">
+        <iframe
+          data-src="sketches/solar-human-tape-machine/index.html"
+          title="Solar Human Tape"
+          allow="autoplay"
+          loading="lazy">
+        </iframe>
+      </div>
+      <div style="height: 20px;"></div>
+
+      <p class="project-copy">
+        A digital tape machine built around an original recording of my voice
+        and Minilogue synthesiser. FFT and amplitude analysis shape the colour
+        and scale of orbiting solar forms, while horizontal mouse movement
+        controls playback speed and rotation direction. Repeated clicks layer
+        additional voices. Sound, time and motion are continuously looped and
+        transformed. Click the canvas to start!
+      </p>
+    </section>
+
+
+    </div><!-- /sketch-archive -->
   </main>
 
-
+  <dialog class="sketch-dialog" aria-labelledby="sketch-dialog-title">
+    <div class="sketch-dialog-bar"><button type="button" class="sketch-close" autofocus>Close ×</button></div>
+    <div class="sketch-dialog-content"></div>
+  </dialog>
+  <script>
+    (() => {
+      const dialog = document.querySelector('.sketch-dialog');
+      if (typeof dialog.showModal !== 'function') return;
+      const content = dialog.querySelector('.sketch-dialog-content');
+      const close = dialog.querySelector('.sketch-close');
+      const cards = [...document.querySelectorAll('.sketch-card')];
+      let active = null, originalPlace = null, opener = null;
+      function openSketch(card) {
+        const entry = document.getElementById(card.hash.slice(1));
+        if (!entry || dialog.open) return;
+        opener = card;
+        active = entry;
+        originalPlace = document.createComment('sketch original position');
+        entry.before(originalPlace);
+        content.append(entry);
+        entry.querySelector('h2').id = 'sketch-dialog-title';
+        entry.querySelectorAll('iframe[data-src]').forEach(frame => { frame.src = frame.dataset.src; });
+        document.body.classList.add('sketch-modal-open');
+        dialog.showModal();
+        dialog.scrollTop = 0;
+        close.focus({preventScroll:true});
+      }
+      cards.forEach(card => card.addEventListener('click', event => {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        openSketch(card);
+      }));
+      close.addEventListener('click', () => dialog.close());
+      dialog.addEventListener('click', event => {
+        if (event.target !== dialog) return;
+        const r = dialog.getBoundingClientRect();
+        if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) dialog.close();
+      });
+      dialog.addEventListener('close', () => {
+        if (active) {
+          active.querySelectorAll('iframe').forEach(frame => frame.removeAttribute('src'));
+          active.querySelector('h2').removeAttribute('id');
+          originalPlace.replaceWith(active);
+          active = null;
+        }
+        document.body.classList.remove('sketch-modal-open');
+        if (opener) opener.focus({preventScroll:true});
+      });
+      document.documentElement.classList.add('sketch-gallery-ready');
+      const deepLink = cards.find(card => card.hash === location.hash);
+      if (deepLink) openSketch(deepLink);
+    })();
+  </script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.min.js"></script>
   <script src="js/sound.js"></script>
   <script src="js/site-shell.js"></script>
   <script src="js/cursor.js"></script>
-
 </body>
 </html>

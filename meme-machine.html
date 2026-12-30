@@ -1,35 +1,176 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Meme Machine — QRIAN</title>
+
+  <title>QRIAN · Meme Machine</title>
+
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/project.css">
 </head>
+
 <body class="project-page" data-hide-hint="true">
 
-
   <main class="project-main">
+
+    <!-- HERO -->
+
     <section class="project-hero">
-      <img src="https://picsum.photos/seed/mememachine-hero/1600/1000" alt="Meme Machine">
+      <img
+        src="assets/images/meme-machine/hero.webp"
+        alt="Meme Machine">
     </section>
+
+
+    <!-- PROJECT INFO -->
 
     <section class="project-intro">
+
       <h1 class="project-title">Meme Machine</h1>
-      <div class="project-medium">Practice-Based Research — Computational perception, cultural lens, data imperialism</div>
-      <p class="project-concept">
-        <!-- Add the project concept/description here. -->
-      </p>
-      <div class="project-todo">
-        TODO → Replace the placeholder hero, then add only the sections this work needs.
-        You do not have to keep the same layout as other projects.
+
+      <div class="project-medium">
+        Generative AI Experiment · 2025
       </div>
+
+      <div class="project-meta-line">
+        computational perception · cultural lens · data imperialism
+      </div>
+
+      <div class="project-tech-line">
+        Python · OpenAI API · Stable Diffusion · Gradio · TouchDesigner
+      </div>
+
     </section>
 
-    <section class="project-meta">
-      <div class="keywords">#collaborative #AI #culture #bias #classification</div>
+
+    <!-- INTRODUCTION -->
+
+    <section class="project-section">
+
+      <p class="project-copy">
+        <em>Meme Machine: Computational Perception, Cultural Lens,
+        and Data Imperialism</em> is a collaborative practice-based
+        research project investigating how computational systems
+        perform cultural perception when tasked with generating
+        and classifying internet memes.
+      </p>
+
+      <p class="project-copy">
+        Building on Shifman's (2014) conception of memes as units of
+        cultural participation and Dawkins' (1976) theory of memes
+        as cultural replicators, the project frames meme production
+        as a form of cultural "opera", composed of four performative
+        components: Gaze, Context, Stage, and Lines.
+      </p>
+
     </section>
+
+
+    <!-- GENERATED MEMES -->
+
+    <section class="project-media-full"
+      style="max-width: 420px; margin: 0 auto;">
+
+      <figure style="margin: 0;">
+        <img
+          src="assets/images/meme-machine/generated-memes-web.gif"
+          alt="Memes generated through the Opera Model"
+          style="display: block; margin: 0 auto;"
+          loading="lazy">
+
+        <figcaption style="text-align: center;">
+          Examples of generated memes
+        </figcaption>
+      </figure>
+
+    </section>
+
+    <section class="project-section">
+      <p class="project-copy">
+        A dataset of 160 memes was collected and manually classified
+        by four group members from East Asian backgrounds
+        (South Korea, China, and Taiwan) according to their cultural
+        gaze, political context, visual traits, and captions.
+
+        Following Gitelman's (2013) assertion that "raw data"
+        are never neutral, these classifications reflect subjective
+        forms of cultural perception and interpretation.
+      </p>
+    </section>
+
+
+    <section class="project-gallery two">
+
+      <figure>
+        <img
+          src="assets/images/meme-machine/collected-memes.webp"
+          alt="Collected memes"
+          style="object-fit: contain; background: transparent;"
+          loading="lazy">
+        <figcaption>Collected memes</figcaption>
+      </figure>
+
+      <figure>
+        <img
+          src="assets/images/meme-machine/dataset-01.webp"
+          alt="Manually classified dataset"
+          style="object-fit: contain; background: transparent;"
+          loading="lazy">
+        <figcaption>Human-labelled dataset</figcaption>
+      </figure>
+
+    </section>
+
+    <section class="project-section">
+
+      <p class="project-copy">
+        The Opera Model v0.1 operates through three stages:
+        Generation, Self-Classification, and Imaging.
+        The system generates new meme captions from selected
+        references, classifies its own outputs, and produces
+        synthetic images without access to the original
+        human-assigned labels.
+      </p>
+    </section>
+
+      <section class="project-gallery one">
+
+        <figure>
+          <img
+            src="assets/images/meme-machine/generated-dataset.webp"
+            alt="Machine-generated dataset and self-classification results"
+            loading="lazy">
+
+          <figcaption>
+            Generated memes with their source references
+            and the model's self-classification results.
+          </figcaption>
+        </figure>
+
+      </section>
+
+      <section class="project-section">
+
+        <p class="project-copy">
+          Despite using exclusively Mixed-gaze reference material,
+          the system classified 66.2% of its 65 generated memes
+          as Western, 20% as Universal, and 13.8% as Eastern,
+          with none (0%) classified as Mixed.
+          Diasporic and hybrid humour was frequently reduced
+          to simplified territorial categories.
+        </p>
+
+        <p class="project-copy">
+          Meme Machine questions how algorithmic systems reconfigure
+          cultural meaning and understand hybridity, exploring how
+          cultural gaze, rather than being an objective property of
+          content, may emerge as a computational performance shaped
+          by data dominance, linguistic hierarchy, and
+          infrastructural power.
+        </p>
+      </section>
 
   </main>
 
@@ -37,5 +178,6 @@
   <script src="js/sound.js"></script>
   <script src="js/site-shell.js"></script>
   <script src="js/cursor.js"></script>
+
 </body>
 </html>

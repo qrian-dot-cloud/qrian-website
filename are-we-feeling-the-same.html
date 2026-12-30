@@ -1,41 +1,180 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Are We Feeling The Same? — QRIAN</title>
-  <link rel="stylesheet" href="css/base.css">
-  <link rel="stylesheet" href="css/project.css">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1">
+
+  <title>QRIAN · Are We Feeling The Same?</title>
+
+  <link
+    rel="stylesheet"
+    href="css/base.css">
+
+  <link
+    rel="stylesheet"
+    href="css/project.css">
 </head>
-<body class="project-page" data-hide-hint="true">
+
+
+<body
+  class="project-page"
+  data-hide-hint="true">
 
 
   <main class="project-main">
+
+
+    <!-- HERO -->
+
     <section class="project-hero">
-      <img src="assets/images/are-we-feeling-the-same/hero.webp" alt="Are We Feeling The Same?">
+
+      <img
+        src="assets/images/are-we-feeling-the-same/hero.webp"
+        alt="">
+
     </section>
+
+
+
+    <!-- INTRO -->
 
     <section class="project-intro">
-      <h1 class="project-title">Are We Feeling The Same?</h1>
-      <div class="project-medium">Practice-Based Research — machine learning, cross-lingual emotion classification, voices</div>
-      <p class="project-concept">
-        <!-- Add the project concept/description here. -->
-      </p>
-      <div class="project-todo">
-        TODO → Replace the placeholder hero, then add only the sections this work needs.
-        You do not have to keep the same layout as other projects.
+
+      <h1 class="project-title">
+        Are We Feeling The Same?
+      </h1>
+
+
+      <div class="project-medium">
+        Machine Listening System · 2026
       </div>
+
+
+      <div class="project-meta-line">
+        machine learning · cross-lingual emotion classification ·
+        voice · perception
+      </div>
+
+
+      <div class="project-tech-line">
+        Wav2Vec2 · TouchDesigner · OSC ·
+        custom English & Korean voice datasets
+      </div>
+
     </section>
 
-    <section class="project-meta">
-      <div class="keywords">#machine-learning #emotion #cross-cultural #voice</div>
+
+
+    <!-- DESCRIPTION -->
+
+    <section class="project-section">
+
+      <p class="project-copy">
+        <em>Are We Feeling The Same?</em>
+        asks whether the same emotional intention
+        remains the same
+        when it is spoken across different languages.
+
+        If a sentence is translated accurately,
+        do we also translate the emotion
+        carried through the voice?
+
+        The project emerged from my experience
+        of emotional expression shifting
+        between English and Korean,
+        particularly when communication
+        is mediated through voice alone.
+      </p>
+
+
+      <p class="project-copy">
+        The project explores this question
+        through a real-time machine learning system
+        trained on independently recorded
+        English and Korean voice datasets.
+
+        The same semantic scripts
+        were performed across seven emotional categories
+        and used to fine-tune
+        separate Wav2Vec2 models.
+
+        During performance,
+        live voice input is classified
+        by each model
+        and translated into opposing
+        particle-based colour fields,
+        making differences
+        between their interpretations visible.
+
+        Rather than treating machine classification
+        as a neutral measure of emotion,
+        <em>Are We Feeling The Same?</em>
+        uses these discrepancies as material
+        for exploring how language,
+        vocal expression
+        and computational interpretation
+        shape the way emotion is perceived.
+      </p>
+
+      
+    <!-- VIDEO -->
+
+    <section class="project-media-full compact">
+
+      <div class="project-video-frame">
+
+        <iframe
+          src="https://www.youtube.com/embed/b-HDvHULmXg"
+          title="Are We Feeling The Same?"
+          width="640"
+          height="360"
+          loading="lazy"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen>
+        </iframe>
+
+      </div>
+
     </section>
+
+
+    <!-- PERFORMANCE STATES -->
+
+    <section class="project-gallery two">
+
+      <figure>
+        <img
+          src="assets/images/are-we-feeling-the-same/1.webp"
+          alt="">
+      </figure>
+
+
+      <figure>
+        <img
+          src="assets/images/are-we-feeling-the-same/2.webp"
+          alt="">
+      </figure>
+
+    </section>
+
 
   </main>
 
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.min.js"></script>
+
+
+  <script
+    src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.min.js">
+  </script>
+
   <script src="js/sound.js"></script>
   <script src="js/site-shell.js"></script>
   <script src="js/cursor.js"></script>
+
+
 </body>
+
 </html>

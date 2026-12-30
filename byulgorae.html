@@ -1,157 +1,313 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>BYULGORAE — QRIAN</title>
+
+  <title>QRIAN · BYULGORAE</title>
+
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/project.css">
+  <style>
+    /* Compact event archive sliders, scoped to this page only. */
+    .byulgorae-slider {
+      padding-top: 24px;
+    }
 
-  <!-- Temporary migration helpers. Safe to move into project.css later. -->
-  <style id="qrian-migration-style">
-    .legacy-copy + .legacy-copy { margin-top: 18px; }
-    .legacy-subheading {
-      margin: 28px 0 10px;
-      color: var(--accent);
-      font-family: 'Space Mono', monospace;
-      font-size: 11px;
-      font-weight: 400;
-      line-height: 1.6;
+    .byulgorae-slider .project-slider-track {
+      box-sizing: border-box;
+      gap: 16px;
+      padding: 0 var(--page-pad-x) 12px;
+      scroll-padding-inline: var(--page-pad-x);
+      scrollbar-width: thin;
+      scrollbar-color: var(--muted-2) transparent;
     }
-    .legacy-list {
-      margin: 16px 0 0;
-      padding-left: 1.25em;
-      color: var(--body-text);
-      font-size: 15px;
-      line-height: 1.75;
+
+    .byulgorae-slider .project-slider-track::-webkit-scrollbar {
+      display: block;
+      height: 5px;
     }
-    .legacy-list li + li { margin-top: 6px; }
-    .migrated-legacy-section a,
-    .legacy-source-link {
-      color: var(--accent);
-      text-decoration: none;
-      border-bottom: 1px solid rgba(188, 228, 230, 0.3);
+
+    .byulgorae-slider .project-slider-track::-webkit-scrollbar-thumb {
+      background: var(--muted-2);
     }
-    .legacy-source-link {
-      margin-left: 8px;
-      font-family: 'Space Mono', monospace;
-      font-size: 9px;
-      white-space: nowrap;
+
+    .byulgorae-slider .project-slide {
+      flex: 0 0 auto;
+      width: auto;
+      scroll-snap-stop: normal;
+    }
+
+    .byulgorae-slider .project-slide img {
+      width: auto;
+      height: clamp(190px, 30vw, 320px);
+      max-width: calc(100vw - 40px);
+      max-height: none;
+      object-fit: contain;
+      background: transparent;
     }
   </style>
-
 </head>
+
 <body class="project-page" data-hide-hint="true">
 
-
   <main class="project-main">
+
+    <!-- HERO -->
+
     <section class="project-hero">
       <img src="assets/images/byulgorae/hero.webp" alt="BYULGORAE">
     </section>
 
+
+    <!-- PROJECT INFO -->
+
     <section class="project-intro">
+
       <h1 class="project-title">BYULGORAE</h1>
-      <div class="project-medium">Live Event Production — organised and hosted by QRIAN</div>
-      <p class="project-concept">The Live Electronic Music Event &lt;BYULGORAE&gt; since 2024<br>Founded, Organised, Planned, Promoted and Managed by QRIAN</p>
-</section>
 
-    
-    <!-- LEGACY MIGRATION SOURCE: _pages_html/speaking-in-qrian.html -->
+      <div class="project-medium">
+        Live Event Production · 2024
+      </div>
 
-    <section class="project-section migrated-legacy-section">
-    </section>
-    <section class="project-section migrated-legacy-section">
-      <h2 class="project-section-title">Live music Event Production</h2>
-      <p class="project-copy legacy-copy">*Currently planning a compilation album release with fellow artists</p>
+      <div class="project-meta-line">
+        organised &amp; planned by QRIAN
+      </div>
+
     </section>
 
-    <!-- Temporary migrated media archive from assets/images/byulgorae/ -->
-    <section class="project-gallery migrated-asset-gallery" aria-label="byulgorae migrated media">
-      <figure>
-        <img src="assets/images/byulgorae/01-01.webp" alt="" loading="lazy">
-      </figure>
-      <figure>
-        <img src="assets/images/byulgorae/01-02.webp" alt="" loading="lazy">
-      </figure>
-      <figure>
-        <img src="assets/images/byulgorae/01-03.webp" alt="" loading="lazy">
-      </figure>
-      <figure>
-        <img src="assets/images/byulgorae/01-04.webp" alt="" loading="lazy">
-      </figure>
-      <figure>
-        <img src="assets/images/byulgorae/01-05.webp" alt="" loading="lazy">
-      </figure>
-      <figure>
-        <img src="assets/images/byulgorae/01-06.webp" alt="" loading="lazy">
-      </figure>
-      <figure>
-        <img src="assets/images/byulgorae/01-07.webp" alt="" loading="lazy">
-      </figure>
-      <figure>
-        <img src="assets/images/byulgorae/01-08.webp" alt="" loading="lazy">
-      </figure>
-      <figure>
-        <img src="assets/images/byulgorae/01-snap-01.webp" alt="" loading="lazy">
-      </figure>
-      <figure>
-        <img src="assets/images/byulgorae/01-snap-02.webp" alt="" loading="lazy">
-      </figure>
-      <figure>
-        <img src="assets/images/byulgorae/01-snap-03.webp" alt="" loading="lazy">
-      </figure>
-      <figure>
-        <img src="assets/images/byulgorae/01-snap-04.webp" alt="" loading="lazy">
-      </figure>
-      <figure>
-        <img src="assets/images/byulgorae/01-snap-05.webp" alt="" loading="lazy">
-      </figure>
-      <figure>
-        <img src="assets/images/byulgorae/01-snap-06.webp" alt="" loading="lazy">
-      </figure>
-      <figure>
-        <img src="assets/images/byulgorae/02-01.webp" alt="" loading="lazy">
-      </figure>
-      <figure>
-        <img src="assets/images/byulgorae/02-02.webp" alt="" loading="lazy">
-      </figure>
-      <figure>
-        <img src="assets/images/byulgorae/02-03.webp" alt="" loading="lazy">
-      </figure>
-      <figure>
-        <img src="assets/images/byulgorae/02-04.webp" alt="" loading="lazy">
-      </figure>
-      <figure>
-        <img src="assets/images/byulgorae/02-05.webp" alt="" loading="lazy">
-      </figure>
-      <figure>
-        <img src="assets/images/byulgorae/02-snap-01.webp" alt="" loading="lazy">
-      </figure>
-      <figure>
-        <img src="assets/images/byulgorae/02-snap-02.webp" alt="" loading="lazy">
-      </figure>
-      <figure>
-        <img src="assets/images/byulgorae/02-snap-03.webp" alt="" loading="lazy">
-      </figure>
-      <figure>
-        <img src="assets/images/byulgorae/02-snap-04.webp" alt="" loading="lazy">
-      </figure>
-      <figure>
-        <img src="assets/images/byulgorae/02-snap-05.webp" alt="" loading="lazy">
-      </figure>
-      <figure>
-        <img src="assets/images/byulgorae/02-snap-06.webp" alt="" loading="lazy">
-      </figure>
-      <figure>
-        <img src="assets/images/byulgorae/02-snap-07.webp" alt="" loading="lazy">
-      </figure>
-      <figure>
-        <img src="assets/images/byulgorae/02-snap-08.webp" alt="" loading="lazy">
-      </figure>
+    <!-- SENGGI STUDIO -->
+
+    <section class="project-section">
+
+      <h2 class="project-section-title"
+        style="font-size: 15px; margin-bottom: 16px;">
+        Senggi Studio · 29 June 2024
+      </h2>
+
     </section>
 
-<section class="project-meta">
-</section>
+    <section class="project-slider byulgorae-slider"
+      aria-label="BYULGORAE at Senggi Studio">
+
+      <div class="project-slider-track" tabindex="0"
+        aria-label="Senggi Studio photographs and posters, scroll horizontally">
+
+        <figure class="project-slide">
+          <img src="assets/images/byulgorae/02-01.webp"
+            alt="BYULGORAE artist promotional artwork for Senggi Studio"
+            width="1080" height="1080"
+            loading="lazy">
+        </figure>
+
+        <figure class="project-slide">
+          <img src="assets/images/byulgorae/02-02.webp"
+            alt="BYULGORAE artist promotional artwork for Senggi Studio"
+            width="1080" height="1080"
+            loading="lazy">
+        </figure>
+
+        <figure class="project-slide">
+          <img src="assets/images/byulgorae/02-03.webp"
+            alt="BYULGORAE artist promotional artwork for Senggi Studio"
+            width="1080" height="1080"
+            loading="lazy">
+        </figure>
+
+        <figure class="project-slide">
+          <img src="assets/images/byulgorae/02-04.webp"
+            alt="BYULGORAE artist promotional artwork for Senggi Studio"
+            width="1080" height="1080"
+            loading="lazy">
+        </figure>
+
+        <figure class="project-slide">
+          <img src="assets/images/byulgorae/02-05.webp"
+            alt="BYULGORAE event poster for Senggi Studio"
+            width="2048" height="2048"
+            loading="lazy">
+        </figure>
+
+        <figure class="project-slide">
+          <img src="assets/images/byulgorae/02-snap-01.webp"
+            alt="BYULGORAE live documentation at Senggi Studio"
+            width="1208" height="1610"
+            loading="lazy">
+        </figure>
+
+        <figure class="project-slide">
+          <img src="assets/images/byulgorae/02-snap-02.webp"
+            alt="BYULGORAE live documentation at Senggi Studio"
+            width="1536" height="2048"
+            loading="lazy">
+        </figure>
+
+        <figure class="project-slide">
+          <img src="assets/images/byulgorae/02-snap-03.webp"
+            alt="BYULGORAE live documentation at Senggi Studio"
+            width="1152" height="2048"
+            loading="lazy">
+        </figure>
+
+        <figure class="project-slide">
+          <img src="assets/images/byulgorae/02-snap-04.webp"
+            alt="BYULGORAE live documentation at Senggi Studio"
+            width="1536" height="2048"
+            loading="lazy">
+        </figure>
+
+        <figure class="project-slide">
+          <img src="assets/images/byulgorae/02-snap-05.webp"
+            alt="BYULGORAE live documentation at Senggi Studio"
+            width="1440" height="1800"
+            loading="lazy">
+        </figure>
+
+        <figure class="project-slide">
+          <img src="assets/images/byulgorae/02-snap-06.webp"
+            alt="BYULGORAE live documentation at Senggi Studio"
+            width="1440" height="1800"
+            loading="lazy">
+        </figure>
+
+        <figure class="project-slide">
+          <img src="assets/images/byulgorae/02-snap-07.webp"
+            alt="BYULGORAE live documentation at Senggi Studio"
+            width="1440" height="1800"
+            loading="lazy">
+        </figure>
+
+        <figure class="project-slide">
+          <img src="assets/images/byulgorae/02-snap-08.webp"
+            alt="BYULGORAE live documentation at Senggi Studio"
+            width="1440" height="1800"
+            loading="lazy">
+        </figure>
+
+      </div>
+
+    </section>
+
+    <!-- SEENDOSI -->
+
+    <section class="project-section">
+
+      <h2 class="project-section-title"
+        style="font-size: 15px; margin-bottom: 16px;">
+        Seendosi · 23 March 2024
+      </h2>
+
+    </section>
+
+    <section class="project-slider byulgorae-slider"
+      aria-label="BYULGORAE at Seendosi">
+
+      <div class="project-slider-track" tabindex="0"
+        aria-label="Seendosi photographs and posters, scroll horizontally">
+
+        <!-- <figure class="project-slide">
+          <img src="assets/images/byulgorae/01-01.webp"
+            alt="BYULGORAE event poster for Seendosi"
+            width="2048" height="2048"
+            loading="lazy">
+        </figure>
+
+        <figure class="project-slide">
+          <img src="assets/images/byulgorae/01-08.webp"
+            alt="BYULGORAE event poster for Seendosi"
+            width="2048" height="2048"
+            loading="lazy">
+        </figure> -->
+
+        <figure class="project-slide">
+          <img src="assets/images/byulgorae/01-02.webp"
+            alt="BYULGORAE artist promotional artwork for Seendosi"
+            width="2048" height="2048"
+            loading="lazy">
+        </figure>
+
+        <figure class="project-slide">
+          <img src="assets/images/byulgorae/01-03.webp"
+            alt="BYULGORAE artist promotional artwork for Seendosi"
+            width="2048" height="2048"
+            loading="lazy">
+        </figure>
+
+        <figure class="project-slide">
+          <img src="assets/images/byulgorae/01-04.webp"
+            alt="BYULGORAE artist promotional artwork for Seendosi"
+            width="2048" height="2048"
+            loading="lazy">
+        </figure>
+
+        <figure class="project-slide">
+          <img src="assets/images/byulgorae/01-05.webp"
+            alt="BYULGORAE artist promotional artwork for Seendosi"
+            width="2048" height="2048"
+            loading="lazy">
+        </figure>
+
+        <figure class="project-slide">
+          <img src="assets/images/byulgorae/01-06.webp"
+            alt="BYULGORAE artist promotional artwork for Seendosi"
+            width="2048" height="2048"
+            loading="lazy">
+        </figure>
+
+        <figure class="project-slide">
+          <img src="assets/images/byulgorae/01-07.webp"
+            alt="BYULGORAE artist promotional artwork for Seendosi"
+            width="2048" height="2048"
+            loading="lazy">
+        </figure>
+
+        <figure class="project-slide">
+          <img src="assets/images/byulgorae/01-snap-01.webp"
+            alt="BYULGORAE live documentation at Seendosi"
+            width="1440" height="1440"
+            loading="lazy">
+        </figure>
+
+        <figure class="project-slide">
+          <img src="assets/images/byulgorae/01-snap-02.webp"
+            alt="BYULGORAE live documentation at Seendosi"
+            width="1440" height="1440"
+            loading="lazy">
+        </figure>
+
+        <figure class="project-slide">
+          <img src="assets/images/byulgorae/01-snap-03.webp"
+            alt="BYULGORAE live documentation at Seendosi"
+            width="1440" height="1440"
+            loading="lazy">
+        </figure>
+
+        <figure class="project-slide">
+          <img src="assets/images/byulgorae/01-snap-04.webp"
+            alt="BYULGORAE live documentation at Seendosi"
+            width="1440" height="1440"
+            loading="lazy">
+        </figure>
+
+        <figure class="project-slide">
+          <img src="assets/images/byulgorae/01-snap-05.webp"
+            alt="BYULGORAE live documentation at Seendosi"
+            width="1440" height="1440"
+            loading="lazy">
+        </figure>
+
+        <figure class="project-slide">
+          <img src="assets/images/byulgorae/01-snap-06.webp"
+            alt="BYULGORAE live documentation at Seendosi"
+            width="1440" height="1440"
+            loading="lazy">
+        </figure>
+
+      </div>
+
+    </section>
+
 
   </main>
 
@@ -159,5 +315,7 @@
   <script src="js/sound.js"></script>
   <script src="js/site-shell.js"></script>
   <script src="js/cursor.js"></script>
+
 </body>
+
 </html>

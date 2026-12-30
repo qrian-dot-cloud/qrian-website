@@ -1,0 +1,24 @@
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: #080808; color: #eee; }
+#artwork { position: relative; width: 100%; aspect-ratio: 300 / 656; margin: 0 auto; }
+canvas { display: block; width: 100% !important; height: auto !important; }
+
+#ring {
+  position: absolute;
+  z-index: 2;
+  left: 28.3333%;
+  top: 55.6402%;
+  width: 43.3333%;
+  height: 19.8171%;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+}
+
+#ring:disabled { cursor: default; }
+#ring:focus-visible { outline: 1px dashed #fff; outline-offset: 3px; }
+#status { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; font: 13px monospace; padding: 12px; margin: 0; }
+#status[hidden] { display: none; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: pre-wrap; border: 0; }

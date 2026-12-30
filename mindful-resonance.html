@@ -1,41 +1,166 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Mindful Resonance — QRIAN</title>
-  <link rel="stylesheet" href="css/base.css">
-  <link rel="stylesheet" href="css/project.css">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1">
+
+    <title>QRIAN · Mindful Resonance</title>
+
+  <link
+    rel="stylesheet"
+    href="css/base.css">
+
+  <link
+    rel="stylesheet"
+    href="css/project.css">
 </head>
-<body class="project-page" data-hide-hint="true">
+
+
+<body
+  class="project-page"
+  data-hide-hint="true">
 
 
   <main class="project-main">
+
+
+    <!-- HERO -->
+
     <section class="project-hero">
-      <img src="https://picsum.photos/seed/mindfulres-hero/1600/1000" alt="Mindful Resonance">
+
+      <img
+        src="assets/images/mindful-resonance/collage.webp"
+        alt="">
+
     </section>
+
+
+
+    <!-- INTRO -->
 
     <section class="project-intro">
-      <h1 class="project-title">Mindful Resonance</h1>
-      <div class="project-medium">Mixed Reality System — Quest 3, hand gesture, sound synthesis</div>
-      <p class="project-concept">
-        <!-- Add the project concept/description here. -->
-      </p>
-      <div class="project-todo">
-        TODO → Replace the placeholder hero, then add only the sections this work needs.
-        You do not have to keep the same layout as other projects.
+
+      <h1 class="project-title">
+        Mindful Resonance
+      </h1>
+
+
+      <div class="project-medium">
+        Mixed Reality System · 2026
       </div>
+
+
+      <div class="project-meta-line">
+        gesture interaction · sound synthesis · embodiment
+      </div>
+
+
+      <div class="project-tech-line">
+        Unity · Meta Quest 3 · Max/MSP · OSC ·
+        field recording of a singing bowl
+      </div>
+
     </section>
 
-    <section class="project-meta">
-      <div class="keywords">#MR #sketch #sound #gesture</div>
+
+
+    <!-- DESCRIPTION -->
+
+    <section class="project-section">
+
+      <p class="project-copy">
+        <em>Mindful Resonance</em>
+        is a mixed reality system that translates
+        meditative gestures into responsive sound.
+
+        Wearing a Meta Quest 3,
+        the participant encounters virtual singing bowls
+        layered into their physical environment,
+        using hand movement and a virtual mallet
+        to activate and explore them.
+
+        As a mixed reality system,
+        it does not replace the surrounding space,
+        but instead mixes with and extends it
+        through a meditative sonic interface.
+      </p>
+
+
+      <p class="project-copy">
+        The sound experience is divided between
+        the virtual and physical environments.
+
+        Recordings of singing bowls
+        that I made at my home in Korea
+        are randomly triggered through the headset
+        when the virtual mallet hits the bowl,
+        while a meditative ambient sound layer
+        is generated externally through Max/MSP.
+
+        The same interaction also sends data
+        from Unity to Max/MSP via OSC,
+        causing the external resonant sound field
+        to respond to the gesture.
+
+        By relocating the sonic presence
+        of the original bowl
+        into a mixed reality environment in the UK,
+        <em>Mindful Resonance</em>
+        evokes a sense of meditative calm,
+        while exploring gesture, embodiment
+        and spatial perception
+        through the relationship between
+        physical movement, presence and sound.
+      </p>
+
     </section>
+
+
+
+    <!-- DEMONSTRATION -->
+
+    <section
+      class="project-gallery two project-gallery-square">
+
+
+      <figure>
+
+        <img
+          src="assets/images/mindful-resonance/demonstration.webp"
+          alt="">
+
+      </figure>
+
+
+      <figure>
+
+        <img
+          src="assets/images/mindful-resonance/demonstration2.webp"
+          alt="">
+
+      </figure>
+
+
+    </section>
+
 
   </main>
 
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.min.js"></script>
+
+
+  <script
+    src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.min.js">
+  </script>
+
   <script src="js/sound.js"></script>
   <script src="js/site-shell.js"></script>
   <script src="js/cursor.js"></script>
+
+
 </body>
+
 </html>

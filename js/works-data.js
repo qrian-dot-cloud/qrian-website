@@ -159,16 +159,6 @@ const WORKS = [
   
   //independent projects - series ones
   {
-    title: "Spring v01",
-    year: "2026",
-    tags: ["thechimes", "audio-visual", "gesture", "sound", "synthesis", "embodiment"],
-    series: "The Chimes",
-    zone: "interactive",
-    link: "spring-v01.html",
-    desc: "Audio-Visual System (gesture, sound synthesis, embodiment)",
-    img: "assets/images/world/spring-v01.webp"
-  },
-  {
     title: "Proof of Tears",
     year: "2026",
     tags: ["emosmiths", "MR", "sound", "synthesis", "voice", "emotion", "sci-fi", "installation", "embodiment"],
@@ -178,17 +168,18 @@ const WORKS = [
     desc: "Interactive Installation (mixed reality, sound synthesis, soft sculpture)",
     img: "assets/images/world/proof-of-tears.webp"
   },
+  {
+    title: "Spring v01",
+    year: "2026",
+    tags: ["thechimes", "audio-visual", "gesture", "sound", "synthesis", "embodiment"],
+    series: "The Chimes",
+    zone: "interactive",
+    link: "spring-v01.html",
+    desc: "Audio-Visual System (gesture, sound synthesis, embodiment)",
+    img: "assets/images/world/spring-v01.webp"
+  },
 
   //independent projects - recent interactive ones
-  {
-  title: "Creative Coding Sketches",
-  year: "2025-",
-  tags: ["sketch", "audio-visual", "interactive", "coding", "sound"],
-  zone: "interactive",
-  link: "creative-coding-sketches.html",
-  desc: "Audio-Visual, Interactive & Poetic Experiments (javascript/python, archived coding sketches)",
-  img: "assets/images/world/creative-coding-sketches.webp"
-  },
   {
     title: "Read My Face Out Loud, And We Resonate",
     year: "2025",
@@ -197,5 +188,23 @@ const WORKS = [
     link: "read-my-face-out-loud-and-we-resonate.html",
     desc: "Audio-Visual Performance (facial emotion recognition API, sound synthesis, embodiment)",
     img: "assets/images/world/read-my-face-out-loud-and-we-resonate.webp"
+  },
+  {
+    title: "Creative Coding Sketches",
+    year: "2025-",
+    tags: ["sketch", "audio-visual", "interactive", "creative-coding", "sound"],
+    zone: "interactive",
+    link: "creative-coding-sketches.html",
+    desc: "Audio-Visual, Interactive & Poetic Experiments (javascript/python, archived coding sketches)",
+    img: "assets/images/world/creative-coding-sketches.webp"
+  },
+  {
+    title: "Pollen Rain",
+    year: "2026",
+    tags: ["audio-visual", "creative-coding", "movement", "sound", "synthesis"],
+    zone: "interactive",
+    link: "pollen-rain.html",
+    desc: "Audio-Visual Interactive Installation (javascript, sound synthesis, embodiment)",
+    img: "assets/images/world/pollen-rain.webp"
   }
 ];
