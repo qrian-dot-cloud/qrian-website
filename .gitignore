@@ -3,3 +3,5 @@
 migration-preview/
 migration-ready/
 _migration_backup_*/
+
+node_modules/
