@@ -395,11 +395,17 @@
         isMobileMode() ? 'default' : 'pointer';
 
       if (hoverImg) {
-        if (hoverImg.dataset.current !== hovered.imgUrl) {
-          hoverImg.src = hovered.imgUrl;
-          hoverImg.dataset.current = hovered.imgUrl;
+        if (!hovered.imgUrl) {
+          hoverImg.classList.remove('active');
+          hoverImg.removeAttribute('src');
+          delete hoverImg.dataset.current;
+        } else {
+          if (hoverImg.dataset.current !== hovered.imgUrl) {
+            hoverImg.src = hovered.imgUrl;
+            hoverImg.dataset.current = hovered.imgUrl;
+          }
+          hoverImg.classList.add('active');
         }
-        hoverImg.classList.add('active');
       }
 
       if (hoverTitle) {

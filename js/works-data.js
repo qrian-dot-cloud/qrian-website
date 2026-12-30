@@ -196,7 +196,7 @@ const WORKS = [
     zone: "interactive",
     link: "creative-coding-sketches.html",
     desc: "Audio-Visual, Interactive & Poetic Experiments (javascript/python, archived coding sketches)",
-    img: "assets/images/world/creative-coding-sketches.webp"
+    img: null
   },
   {
     title: "Pollen Rain",
