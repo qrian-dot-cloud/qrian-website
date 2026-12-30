@@ -894,5 +894,53 @@
     padding-right: 48px;
   }
 
+   /* =========================================================
+   MOBILE HORIZONTAL GALLERY
+   ========================================================= */
+
+@media (max-width: 640px) {
+
+  .project-gallery:not(.one) {
+    display: flex;
+    box-sizing: border-box;
+    width: 100%;
+    gap: 12px;
+
+    overflow-x: auto;
+    overflow-y: hidden;
+
+    align-items: flex-start;
+
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 20px;
+    scroll-behavior: smooth;
+
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+
+    scrollbar-width: none;
+  }
+
+  .project-gallery:not(.one)::-webkit-scrollbar {
+    display: none;
+  }
+
+  .project-gallery:not(.one) > figure {
+    flex: 0 0 100%;
+    min-width: 0;
+    margin: 0;
+
+    scroll-snap-align: start;
+  }
+
+  .project-gallery:not(.one) img,
+  .project-gallery:not(.one) video {
+    width: 100%;
+    height: auto;
+    max-height: 65vh;
+    object-fit: contain;
+  }
+
+}
   
 }
